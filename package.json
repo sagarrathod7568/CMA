@@ -1,0 +1,19 @@
+{
+  "name": "cma-academy-management",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "server": "npm run dev --workspace backend",
+    "dev:full": "concurrently -k \"npm run server\" \"npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
