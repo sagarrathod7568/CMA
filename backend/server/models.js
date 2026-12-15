@@ -13,11 +13,13 @@ const studentSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   studentId: { type: String, unique: true, sparse: true },
   dateOfBirth: Date,
+  gender: { type: String, enum: ['Male', 'Female', 'Other'], default: 'Male' },
+  dateOfJoining: Date,
   branch: { type: String, required: true },
   batch: { type: String, default: 'Batch 1 · Morning' },
   guardianName: String,
   mobile: String,
-  belt: { type: String, enum: ['White', 'Yellow', 'Orange', 'Green', 'Blue', 'Brown', 'Black'], default: 'White' },
+  belt: { type: String, enum: ['White', 'Yellow', 'Green', 'Blue', 'Brown 1st', 'Brown 2nd', 'Black'], default: 'White' },
   feeStatus: { type: String, enum: ['Paid', 'Pending', 'Overdue'], default: 'Pending' },
   active: { type: Boolean, default: true },
 }, options)
@@ -36,6 +38,7 @@ const attendanceSchema = new mongoose.Schema({
   branch: { type: String, required: true },
   batch: String,
   date: { type: Date, required: true },
+  status: { type: String, enum: ['Present', 'Absent', 'Holiday'], default: 'Present' },
   present: { type: Boolean, default: true },
 }, options)
 
@@ -45,6 +48,9 @@ const eventSchema = new mongoose.Schema({
   branch: String,
   date: { type: Date, required: true },
   type: { type: String, enum: ['Admission', 'Payment', 'Examination', 'Attendance', 'Event'], default: 'Event' },
+  audience: { type: String, enum: ['All', 'Admin'], default: 'Admin' },
+  readBy: [{ type: String, trim: true }],
+  clearedBy: [{ type: String, trim: true }],
 }, options)
 
 const adminSchema = new mongoose.Schema({
